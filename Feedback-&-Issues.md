@@ -8,3 +8,5 @@ We have opened 4 issues for general feedback , you could use that as well to com
 
 
 You could also use the Feedback Form on the footer of our [website](www.astropython.org) or mail to the developers directly  !
+
+Developers : @x-calibre , @taldcroft
