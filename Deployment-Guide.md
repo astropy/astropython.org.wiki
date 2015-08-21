@@ -173,6 +173,8 @@ The corresponding URLs are
 After this , Click on the green button to reload your website and everything should be up and running!
 Remember , to approve the posts in the Admin Panel (/admin) (in the moderated objects section) , so that they appear on the  application. 
 
+Also , add in your Email Password and Username in the appropriate settings file to allow email to work
+
 
 THE END
 
