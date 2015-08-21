@@ -29,6 +29,24 @@ The folders present are,
 
 `colorfield`  is a custom app that adds a "color picker" as a colomn to our Database. It allows us to define a model field of type "color"
 
+The main folder is our core backend , the functionality of each file within it are -
+
+`__init__.py`  : Code visible only to Pure Bloodlines, Muggles Beware !
+
+`admin.py` : Register your models here, so that they may appear in our admin panel.
+
+`feeds.py` : Syndication script to generate RSS and ATOM Feeds for our website
+
+`forms.py` : All forms used in our website are generated here . Use of Dynamic Forms to generate different forms based on a common template and the model passed.
+
+`managers.py` : No vacancy for managers currently . Try someplace else ?  
+Used to create custom model managers. Check Django Docs for more !
+
+`models.py`
+
+
+Enough about the back-end, time for some front end goodness.  
+
 Inside the `templates folder`,
 
 `403.html/404.html/500.html` are the HTML Templates to display in case of server errors. These get disabled when `DEBUG=True` in the Django Settings file!
@@ -62,7 +80,6 @@ Inside the `templates folder`,
 `try_python.html` is a small Trinket module to try out some basic Python. 
 
 `written.html` displays all the posts written by a particular user
-
 
 
 ***
