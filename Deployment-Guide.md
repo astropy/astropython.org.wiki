@@ -1,19 +1,14 @@
-AstroPython
+# AstroPython Deployment Notes
 
-Deployment Notes
+_Estimated Time : ~15 minutes_  
 
-Estimated Time : ~15 minutes
-Console Time Required : 300-500 seconds
+_Console Time Required : 300-500 seconds_
 
 
 This document is a 1-stop complete deployment guide for deploying the AstroPython code to the PythonAnywhere Server. Django experience is not necessary for deploying the project
 
 
-
-
-
-
-Step 1 :  Login/Register at http://pythonanywhere.com
+***Step 1 :***  Login/Register at http://pythonanywhere.com
 
 The PythonAnywhere web interface contains a dashboard which in turn provides a series of tabs allowing you to manage your application. The tabs include:
 
@@ -24,39 +19,27 @@ a schedule tab, allowing you to setup tasks to be executed at particular times; 
 a databases tab, which allows you to configure a MySQL instance for your applications should you require it.
 
 
+***Step 2:*** First, open a Bash console from the PythonAnywhere Consoles tab by clicking the Bash link. When the terminal is ready for you to interact, enter the following commands
 
-
-
-
-
-
-Step 2: First, open a Bash console from the PythonAnywhere Consoles tab by clicking the Bash link. When the terminal is ready for you to interact, enter the following commands
-
-$ source virtualenvwrapper.sh
-$ mkvirtualenv astropython
-This process should take a short while to create, after which you will be presented with a slightly different prompt.
-(astropython)16:38 ~ 
+``$ source virtualenvwrapper.sh``  
+``$ mkvirtualenv astropython``  
+This process should take a short while to create, after which you will be presented with a slightly different prompt.  
+``(astropython)16:38 ~``  
 
 Note :If you are returning to our console after some time, and loose this prompt, you can then launch into a pre-existing virtual environment with the workon command. To load up the astropython environment, enter:
-16:48 ~ $ workon astropython
+``16:48 ~ $ workon astropython``  
 Your prompt should then change to indicate you are working within a virtual environment
-(astropython) 16:49 ~ $
+``(astropython) 16:49 ~ $`` 
 
 
 
+***Step 3:*** Cloning the Github repo into our server
 
-
-
-
-
-
-Step 3: Cloning the Github repo into our server
-
-git clone https://github.com/x-calibre/astropython.git
+`` git clone https://github.com/astropy/astropython.org.git``  
 
 or 
 
-git clone https://<YOUR_GITHUB_USERNAME>:<YOUR_GITHUB_PASSWORD>@github.com/x-calibre/astropython.git
+``git clone https://<YOUR_GITHUB_USERNAME>:<YOUR_GITHUB_PASSWORD>@github.com/astropy/astropython.org.git``  
 
 
 
@@ -65,16 +48,14 @@ git clone https://<YOUR_GITHUB_USERNAME>:<YOUR_GITHUB_PASSWORD>@github.com/x-cal
 
 
 
-Step 4 :  Install the prerequisites
+***Step 4 :***  Install the prerequisites
 
 The prerequisites are present in the requirements.txt file inside the repo , which should now be accessible in the “Files” tab on the dashboard. Inside the files tab,the folder “astropython” contains the cloned repo.
 
-(astropython) 16:55 ~ $ cd astropython
-(astropython) 16:55 ~/astropython $ pip install -r requirements.txt
+``(astropython) 16:55 ~ $ cd astropython  
+(astropython) 16:55 ~/astropython $ pip install -r requirements.txt``  
 
 This installs all the libraries that are required for the environment to work properly.
-
-
 
 
 
@@ -86,7 +67,7 @@ Step 5 :  Setting up the Database
 Before setting up the Database , we need to initialize our MySQL Database from the “Databases” Tab on the Dashboard. 
 Create a new database by typing in the desired database name in the “Create a database” section (and pressing “Create” button). Then under the section “Your databases” there should be a database connection called  
  
- <your_PA_username> $ <the_given _database name>  
+`` <your_PA_username> $ <the_given _database name>  ``  
 
 Next we should create a password for our Database , by using the “MySQL password” section at the end of the page
 Lastly , note the Username for the DB access present in the “Connecting” section near the top of the page (just above Your Databases).
@@ -113,7 +94,7 @@ For setting up the database and populating it with our initial data we will use 
 
 (astropython) 16:55 ~/astropython $ cd astropython
 (astropython) 16:55 ~/astropython/astropython $ python manage.py makemigrations
-(astropython) 16:55 ~/astropython/astropython $ python manage.py migrate *
+(astropython) 16:55 ~/astropython/astropython $ python manage.py migrate  
 (astropython) 16:55 ~/astropython/astropython $ python populate.py
 
 * Note : MySQL errors may come in after using “migrate” command, retry another time , if errors occur
@@ -143,7 +124,7 @@ Now in the “Code Section” , find the WSGI Configuration file .
 
 Click on it and it opens a file with a lot of prewritten content. Remove everything and copy and paste the following code, filling in <contents> wherever pointed  :-
 
-activate_this = '/home/<your_PA_username>/.virtualenvs/astropython/bin/activate_this.py'
+``activate_this = '/home//.virtualenvs/astropython/bin/activate_this.py'``
 execfile(activate_this, dict(__file__=activate_this))
 import os
 import sys
@@ -164,8 +145,7 @@ django.setup()
 
 # IMPORT THE DJANGO WSGI HANDLER TO TAKE CARE OF REQUESTS
 import django.core.handlers.wsgi
-application = django.core.handlers.wsgi.WSGIHandler()
-
+application = django.core.handlers.wsgi.WSGIHandler()``
 
 Now Save the File and Head back to the “Web Tab” for the final step !
 Toward the bottom of the page , there would be a “Static Files” section . Fill it up as shown :-
