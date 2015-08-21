@@ -1,5 +1,3 @@
-# AstroPython Deployment Notes
-
 _Estimated Time : ~15 minutes_  
 
 _Console Time Required : 300-500 seconds_
@@ -26,9 +24,11 @@ a databases tab, which allows you to configure a MySQL instance for your applica
 This process should take a short while to create, after which you will be presented with a slightly different prompt.  
 ``(astropython)16:38 ~``  
 
-Note :If you are returning to our console after some time, and loose this prompt, you can then launch into a pre-existing virtual environment with the workon command. To load up the astropython environment, enter:
+Note :If you are returning to our console after some time, and loose this prompt, you can then launch into a pre-existing virtual environment with the workon command. To load up the astropython environment, enter:  
+
 ``16:48 ~ $ workon astropython``  
-Your prompt should then change to indicate you are working within a virtual environment
+Your prompt should then change to indicate you are working within a virtual environment  
+
 ``(astropython) 16:49 ~ $`` 
 
 
@@ -74,19 +74,19 @@ Lastly , note the Username for the DB access present in the “Connecting” sec
 
 Then head over to the files section , enter astropython ---->astropython-----> astropython directory,i.e.
 
- / > home > your_username > astropython > astropython >  astropython
+`` / > home > your_username > astropython > astropython >  astropython ``  
 
 Edit the settings.py file that should be present there. Replace the dictionary called DATABASES (near line 80) with
-
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': ' <your_PA_username> $ <the_given _database name>',
+  
+    DATABASES = {  
+     'default': {  
+        'ENGINE': 'django.db.backends.mysql',  
+        'NAME': ' <your_PA_username> $ <the_given _database name>',  
         'USER': '<username in green above > ',
         'PASSWORD': '<your_MySQL_password>',
         'HOST': 'mysql.server',
+     }
     }
-}
 
 Press Save and return to the console. Note that the virtual environment is still activated. 
 For setting up the database and populating it with our initial data we will use the manage.py present in the astropython/astropython folder 
