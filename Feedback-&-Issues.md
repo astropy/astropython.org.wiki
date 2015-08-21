@@ -4,5 +4,7 @@ We have opened 4 issues for general feedback , you could use that as well to com
 * [Visual Design and Aesthetics](https://github.com/astropy/astropython.org/issues/11)
 * [Ease of logging in , finding content and posting articles](https://github.com/astropy/astropython.org/issues/10)
 * [General Site Organization, Concept and Navigation](https://github.com/astropy/astropython.org/issues/9)
-* [Security](https://github.com/astropy/astropython.org/issues/11)
+* [Security](https://github.com/astropy/astropython.org/issues/11)  
+
+
 You could also use the Feedback Form on the footer of our [website](www.astropython.org) or mail to the developers directly  !
