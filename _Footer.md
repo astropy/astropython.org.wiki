@@ -1,1 +1,1 @@
-(c)  [AstroPython](www.astropython.org) 2015
+(c)  [AstroPython](http://www.astropython.org) 2015
