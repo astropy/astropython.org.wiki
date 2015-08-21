@@ -102,7 +102,7 @@ Inside the `templates folder`,
 
 
 ***
+Important Note : The settings folder is not hosted in this repo , you may personally get the settings info by contacting the developers
 
-For any problems , StackExchange and Django-Docs are your best friends
 
 Handy Resource :https://www.djangoproject.com/
