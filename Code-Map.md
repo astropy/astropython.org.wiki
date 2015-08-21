@@ -1,4 +1,4 @@
-**The top level of the project houses 3 folders**  
+The top level of the project houses 3 folders
 
 `astropython` contains the source files of our project  
 `ported_data` contains the data from the old AstroPython application  in HTML and Plain text JSON format  
@@ -19,11 +19,17 @@ Inside our source files, we have the following scripts,
 
 `manage.py` is our default Django Management file
 
-The folders present are 
+The folders present are,
+
+`main` houses the "core" of our application.
+
+`moderation` is a custom moderation application used in our website to moderate content and implement User Categories - Trusted , Banned ,etc .Any problems with moderation should be checked with the relevant files in the main app and not here.
+
+`templates` houses all the HTML Django Templates that we use with our web application. Any changes you want to make on the HTML front end side, this is the folder to look into. (CSS changes should be under the appropriate CSS files in `static` folder in the top level.)
+
+`colorfield`  is a custom app that adds a "color picker" as a colomn to our Database. It allows us to define a model field of type "color"
 
 
-
- 
 
 ***
 
