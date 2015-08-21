@@ -42,7 +42,21 @@ The main folder is our core backend , the functionality of each file within it a
 `managers.py` : No vacancy for managers currently . Try someplace else ?  
 Used to create custom model managers. Check Django Docs for more !
 
-`models.py`
+`models.py` : Hosts all the models for our Database. It also had code for registering the voting system and adding each instance to our search index
+
+`moderator.py` : Registering and defining rules for moderation of model instances
+
+`signals.py` : Signals that get triggered everytime an event is fired. Hosts code for sending mails post-moderation
+
+`tests.py` : Test code to be hosted here , whenever we add formal testing !
+
+`urls.py` : All the URLs that work on our site are connected here
+
+`utilities.py` : A lot of custom methods/functions that we have used in our application. Encountered an unknown function anywhere? High chance its code maybe here !
+
+`views.py` : All  the background computation hosted here. Everything that happens between calling a URL and generating the template happens here !
+
+`templatetags/custom_tags.py` : A few custom-made functions that we have used in our templates , because Django does not allow computation in templates and we were too lazy to try out Jinja Engine.
 
 
 Enough about the back-end, time for some front end goodness.  
