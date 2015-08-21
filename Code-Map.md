@@ -105,4 +105,4 @@ Inside the `templates folder`,
 
 For any problems , StackExchange and Django-Docs are your best friends
 
-Ref :https://www.djangoproject.com/
+Handy Resource :https://www.djangoproject.com/
