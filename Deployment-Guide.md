@@ -2,10 +2,10 @@ _Estimated Time : ~15 minutes_
 
 _Console Time Required : 300-500 seconds_
 
-Important Note : The settings folder is not hosted in this repo , you may personally get the settings info by contacting the developers
-
 
 This document is a 1-stop complete deployment guide for deploying the AstroPython code to the PythonAnywhere Server. Django experience is not necessary for deploying the project
+
+Important Note : The settings folder is not hosted in this repo , you may personally get the settings info by contacting the developers
 
 
 ***Step 1 :***  Login/Register at http://pythonanywhere.com
