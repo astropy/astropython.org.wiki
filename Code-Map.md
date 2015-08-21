@@ -29,6 +29,9 @@ The folders present are,
 
 `colorfield`  is a custom app that adds a "color picker" as a colomn to our Database. It allows us to define a model field of type "color"
 
+
+***
+
 The main folder is our core backend , the functionality of each file within it are -
 
 `__init__.py`  : Code visible only to Pure Bloodlines, Muggles Beware !
@@ -58,6 +61,8 @@ Used to create custom model managers. Check Django Docs for more !
 
 `templatetags/custom_tags.py` : A few custom-made functions that we have used in our templates , because Django does not allow computation in templates and we were too lazy to try out Jinja Engine.
 
+
+***
 
 Enough about the back-end, time for some front end goodness.  
 
