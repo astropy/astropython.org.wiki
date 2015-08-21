@@ -21,13 +21,47 @@ Inside our source files, we have the following scripts,
 
 The folders present are,
 
-`main` houses the "core" of our application.
+`main` houses the "core" of our application. Most of the "Django-backend-stuff" you would expect is here. More description about each file and sub-folder in it is given later.
 
 `moderation` is a custom moderation application used in our website to moderate content and implement User Categories - Trusted , Banned ,etc .Any problems with moderation should be checked with the relevant files in the main app and not here.
 
 `templates` houses all the HTML Django Templates that we use with our web application. Any changes you want to make on the HTML front end side, this is the folder to look into. (CSS changes should be under the appropriate CSS files in `static` folder in the top level.)
 
 `colorfield`  is a custom app that adds a "color picker" as a colomn to our Database. It allows us to define a model field of type "color"
+
+Inside the `templates folder`,
+
+`403.html/404.html/500.html` are the HTML Templates to display in case of server errors. These get disabled when `DEBUG=True` in the Django Settings file!
+
+`all.html` is the template for the "Section Roll" , the page that displays all the articles of a particular type (eg. www.astropython.org/tutorials)
+
+`base.html` is the base template inherited by all other templates. If we want all pages of our application to have a common property, this is an ideal place to put it! 
+
+`complete.html` is the template for displaying a success message to the user, when an article is successfully posted.
+
+`creation.html` is the common template for the article creation as well as completion of unpublished articles
+
+`edit_modal.html` is the modal template which appears on editing an article
+
+`feed_list.html` displays the list of feeds we are aggregating
+
+`footer.html` is the common footer template.
+
+`index.html` is the template for our landing page i.e. our [homepage](www.astropython.org)
+
+`navbar.html` is the template for our common header which houses the logo and navigation menu
+
+`search.html` is the template for displaying search results
+
+`sidebar.html` is the template for a  common sidebar used in the Section Roll above
+
+`single.html` is the template for displaying and editing individual articles.
+
+`timeline.html` hosts the code for displaying the timeline- both section wise timeline and a general timeline
+
+`try_python.html` is a small Trinket module to try out some basic Python. 
+
+`written.html` displays all the posts written by a particular user
 
 
 
