@@ -92,10 +92,10 @@ Press Save and return to the console. Note that the virtual environment is still
 For setting up the database and populating it with our initial data we will use the manage.py present in the astropython/astropython folder 
 
 
-(astropython) 16:55 ~/astropython $ cd astropython
-(astropython) 16:55 ~/astropython/astropython $ python manage.py makemigrations
-(astropython) 16:55 ~/astropython/astropython $ python manage.py migrate  
-(astropython) 16:55 ~/astropython/astropython $ python populate.py
+    (astropython) 16:55 ~/astropython $ cd astropython
+    (astropython) 16:55 ~/astropython/astropython $ python manage.py makemigrations
+    (astropython) 16:55 ~/astropython/astropython $ python manage.py migrate  
+    (astropython) 16:55 ~/astropython/astropython $ python populate.py
 
 * Note : MySQL errors may come in after using “migrate” command, retry another time , if errors occur
 
@@ -105,7 +105,7 @@ Step 6 :Configuring the server and deploying static files (Final step)
 
 On the console, type 
  
-(astropython) 16:55 ~/astropython/astropython $ python manage.py collectstatic
+    (astropython) 16:55 ~/astropython/astropython $ python manage.py collectstatic
 
 A yes/no prompt should appear . Answer ‘yes’
 Our work on the console is over !
@@ -124,28 +124,27 @@ Now in the “Code Section” , find the WSGI Configuration file .
 
 Click on it and it opens a file with a lot of prewritten content. Remove everything and copy and paste the following code, filling in <contents> wherever pointed  :-
 
-``activate_this = '/home//.virtualenvs/astropython/bin/activate_this.py'``
-execfile(activate_this, dict(__file__=activate_this))
-import os
-import sys
+    activate_this = '/home//.virtualenvs/astropython/bin/activate_this.py'``
+    execfile(activate_this, dict(__file__=activate_this))
+    import os
+    import sys
+    path = '/home/<your_PA_username>/astropython/astropython/'
+    if path not in sys.path:
+     sys.path.append(path)
+    
+    # IMPORTANTLY GO TO THE PROJECT DIR
+    os.chdir(path)
 
-path = '/home/<your_PA_username>/astropython/astropython/'
-if path not in sys.path:
-    sys.path.append(path)
-
-# IMPORTANTLY GO TO THE PROJECT DIR
-os.chdir(path)
-
-# TELL DJANGO WHERE YOUR SETTINGS MODULE IS LOCATED
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'astropython.settings')
-
-# IMPORT THE DJANGO SETUP - NEW TO 1.7
-import django
-django.setup()
-
-# IMPORT THE DJANGO WSGI HANDLER TO TAKE CARE OF REQUESTS
-import django.core.handlers.wsgi
-application = django.core.handlers.wsgi.WSGIHandler()``
+    # TELL DJANGO WHERE YOUR SETTINGS MODULE IS LOCATED
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'astropython.settings')
+   
+    # IMPORT THE DJANGO SETUP - NEW TO 1.7
+    import django
+    django.setup()
+     
+    # IMPORT THE DJANGO WSGI HANDLER TO TAKE CARE OF REQUESTS
+     import django.core.handlers.wsgi
+     application = django.core.handlers.wsgi.WSGIHandler()``
 
 Now Save the File and Head back to the “Web Tab” for the final step !
 Toward the bottom of the page , there would be a “Static Files” section . Fill it up as shown :-
